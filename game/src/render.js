@@ -337,7 +337,10 @@ function drawLamp(ctx, camera, tile, time) {
 }
 
 export function drawCharacter(ctx, camera, person, time, isPlayer = false) {
-  const s = camera.scale;
+  // The player reads at island zoom: drawn larger than townsfolk so the
+  // character and their boat stay legible in the wide establishing view,
+  // while still occupying only a small share of the frame width.
+  const s = camera.scale * (isPlayer ? 2.3 : 1);
   const bob = person.moving ? Math.abs(Math.sin(time * 9)) * 2.4 : Math.sin(time * 2 + (person.seed || 0)) * 0.8;
   const c = project(camera, person.x, person.y, bob);
   ctx.fillStyle = 'rgba(40,40,50,0.25)';
@@ -404,14 +407,14 @@ export function drawGoldenRoute(ctx, camera, route, time) {
   const points = route.map((n) => project(camera, n.x + 0.5, n.y + 0.5, 2));
   ctx.save();
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  ctx.strokeStyle = 'rgba(138,90,0,0.55)';
-  ctx.lineWidth = Math.max(4, 9 * s);
+  ctx.strokeStyle = 'rgba(138,90,0,0.65)';
+  ctx.lineWidth = Math.max(7, 16 * s);
   ctx.beginPath();
   points.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
   ctx.stroke();
   ctx.strokeStyle = '#ffd23f';
-  ctx.lineWidth = Math.max(2.5, 5.5 * s);
-  ctx.setLineDash([14 * s + 4, 10 * s + 3]);
+  ctx.lineWidth = Math.max(4.5, 10 * s);
+  ctx.setLineDash([18 * s + 5, 12 * s + 4]);
   ctx.lineDashOffset = -time * 46;
   ctx.beginPath();
   points.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
