@@ -129,6 +129,14 @@ export function buildHarborTown(seed = 20261224) {
   for (const x of [12, 18, 33]) set(x, 22, TILE.BRIDGE);
   // Causeway to Lighthouse Point, awash at high tide.
   for (let x = 33; x <= 38; x++) set(x, 8, TILE.BRIDGE);
+  // The lighthouse rock: a stone path up from the causeway and a dock below,
+  // so the keeper is reachable on foot at low water and by boat at high.
+  for (const [x, y] of [[39, 8], [40, 7], [40, 6], [40, 5], [40, 4], [41, 5], [42, 5]]) {
+    set(x, y, TILE.STREET);
+  }
+  set(39, 5, TILE.DOCK);
+  set(42, 4, TILE.SAND);
+  set(41, 3, TILE.SAND);
   // Docks: the hinge between feet and boats.
   const dockSpots = [[29, 11], [32, 13], [29, 18], [32, 20], [29, 25], [32, 27],
     [13, 21], [13, 23], [19, 21], [19, 23], [23, 27], [26, 27], [35, 21], [35, 23],
